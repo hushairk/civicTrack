@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
@@ -11,10 +12,18 @@ const server = express();
 server.use(cors());
 server.use(express.json());
 
+// Root route
+server.get("/", (req, res) => {
+  res.status(200).send("CivicTrack Backend is Running Successfully!");
+});
+
+// API routes
 server.use(router);
 
+// Static uploads
 server.use("/uploads", express.static("./uploads"));
 
+// Error handling
 server.use((error, req, res, next) => {
   if (res.headersSent) {
     next(error);
@@ -41,5 +50,5 @@ server.use((error, req, res, next) => {
 const PORT = process.env.PORT || 3001;
 
 server.listen(PORT, () => {
-  console.log("Server running and waiting for client ");
+  console.log("Server running and waiting for client");
 });
